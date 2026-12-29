@@ -1,0 +1,18 @@
+# the built binary
+/senior-pwd-medicine-discount-till
+/sc-pwd-till
+*.exe
+
+# the register holds buyers' names and ID numbers: never commit it
+*-data.json
+*-data.json.tmp-*
+sc-pwd-register-*.csv
+
+# scratch
+.tmp/
+
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

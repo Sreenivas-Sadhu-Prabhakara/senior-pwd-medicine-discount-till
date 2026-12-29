@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Senior/PWD Medicine Discount Till · Open MSME</title>
+<meta name="description" content="A free, offline till for Philippine drugstores that works out the senior citizen and PWD 20% discount and VAT exemption on medicines in the BIR's order, and keeps the append-only register the discount is deducted from.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> SC/PWD Medicine Till <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Health · Philippines · drugstores and botika</p>
+    <h1>Senior citizen and PWD medicine discount till</h1>
+    <p class="lede">Gets the 20% and the VAT exemption right at the counter, gives you the slip and the purchase-booklet line, and keeps the register your bookkeeper deducts the discount from: append-only, hash-chained, and rolled up month by month.</p>
+    <div class="who">
+      <span class="pill">Drugstores, botika, pharmacy counters</span>
+      <span class="pill reg">RA 9994 · RA 10754 · RR 5-2017 · RR 7-2026</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <div class="featgrid">
+      <div class="feat"><h3>The discount, in the right order</h3><p>On a VAT-registered drugstore's price, VAT comes out first and 20% comes off what is left. A non-VAT drugstore, or a medicine already VAT-exempt, takes 20% off the shelf price. Every step is shown.</p></div>
+      <div class="feat"><h3>No stacking</h3><p>A medicine on promo gets the promo or the 20%, whichever leaves less to pay, never both. One buyer, one 20%, even if they hold both cards.</p></div>
+      <div class="feat"><h3>Booklet, ID and prescription</h3><p>The booklet is optional for seniors and required by default for PWD buyers. Seniors may show any government ID proving age. A prescription medicine needs the doctor's name, PRC licence number and the prescription date.</p></div>
+      <div class="feat"><h3>A register you cannot quietly rewrite</h3><p>No edit, no delete. A correction supersedes the old entry and a void keeps its reason; both stay visible. A SHA-256 hash chain names the entry where a hand-edited file stops checking out.</p></div>
+      <div class="feat"><h3>The deduction schedule</h3><p>Discounts granted, month by month of invoice date, split senior and PWD, with the supplier's share taken out where a sharing agreement applies (RR 7-2026). Download the register as CSV.</p></div>
+      <div class="feat"><h3>Refuses what would be refused</h3><p>No name or no ID number means no deduction, so the till will not record the sale. An invoice number typed twice, however it is spaced, is caught.</p></div>
+    </div>
+
+    <h2>A worked example (made up)</h2>
+    <p>The names, numbers and prices below are invented to show the shape of a sale. Do not copy them. A VAT-registered drugstore sells three medicines to a PWD buyer who shows the PWD ID and the purchase booklet, with a prescription for the first two.</p>
+<pre tabindex="0"><code>1. Amoxicillin 500 mg, 21 x 12.50 (VAT in the price, Rx)
+   Shelf price                          262.50
+   Less VAT  262.50 / 1.12 = 234.38      -28.12
+   Less 20% of 234.38                    -46.88
+   Line due                             187.50
+   Supplier bears 50% of the discount:   23.44, so 23.44 is deductible
+
+2. Losartan 50 mg, 30 x 18.75 (already VAT-exempt, Rx)
+   Shelf price, no VAT in it            562.50
+   Less 20%                            -112.50
+   Line due                             450.00
+
+3. Paracetamol, 10 x 4.48, on promo at 3.00
+   Statutory: 44.80 / 1.12 = 40.00, less 8.00 = 32.00
+   Promo: 10 x 3.00 = 30.00, lower, so the promo applies
+   and the line is a regular sale: no 20%, nothing to deduct
+
+Amount due 667.50 · discount granted 159.38 · VAT exempted 28.12
+Deductible 135.94 (159.38 less the supplier's 23.44)</code></pre>
+    <p>Every amount is held in whole centavos. Each step rounds once, half up, to the centavo, line by line, and the parts add back exactly. Rounding a whole sale at once instead could differ by a centavo; the regulations do not prescribe a rounding rule.</p>
+
+    <h2>The rules it implements</h2>
+    <ul>
+      <li><strong>RA 9994</strong> (Expanded Senior Citizens Act of 2010), s.4(a), and <strong>RA 10754</strong> (2016, PWD): 20% discount and VAT exemption on medicines.</li>
+      <li><strong>BIR RR 5-2017</strong>: the order of operations and its worked examples (₱1,120 becomes ₱800 for a VAT-registered seller, ₱896 for one that is not), and the sale details the deduction needs: name, ID number, gross price, discount, date and invoice number.</li>
+      <li><strong>BIR RR 7-2026</strong> (13 October 2026): where a supplier shares the discount, the drugstore deducts only its own share.</li>
+      <li><strong>DOH AO 2024-0017</strong>: no purchase booklet needed for seniors; other government IDs accepted. For PWD buyers no rule dropping the booklet was found, so it stays required by default (DOH AO 2017-0008). This point is not settled.</li>
+      <li><strong>No stacking</strong> of a promo with the 20% (Supreme Court ruling of 14 October 2026, from a secondary source).</li>
+      <li><strong>RA 11534</strong> s.12: some medicines are exempt from VAT by law, on a list the FDA and BIR update. The till does not hold that list; the cashier ticks the medicine.</li>
+      <li><strong>RA 11976</strong>: the invoice, not an official receipt, is the tax document. The slip says it is neither, and not a BIR e-invoice.</li>
+    </ul>
+
+    <h2>Install and run</h2>
+<pre tabindex="0"><code>git clone https://github.com/sreenivas-sadhu-prabhakara/senior-pwd-medicine-discount-till.git
+cd senior-pwd-medicine-discount-till
+go run .            # then open http://127.0.0.1:8080
+
+go build -o sc-pwd-till .
+./sc-pwd-till -addr 127.0.0.1:9000 -data /path/to/register.json</code></pre>
+    <p>Go 1.25 or later to build, standard library only. The interface is embedded in the binary. It listens on your own machine only and makes no outbound connection.</p>
+
+    <h2>What it does not do</h2>
+    <ul>
+      <li>It is not a point-of-sale system and does not issue invoices. Type in the number of the registered invoice you issued.</li>
+      <li>It does not hold the list of VAT-exempt medicines, check whether an ID is genuine, or limit quantities to what was prescribed.</li>
+      <li>It does not file anything, compute your VAT return or income tax, or handle the 5% discount on basic goods.</li>
+      <li>The slip, the booklet line, the schedule and the CSV are this tool's own working layouts, not prescribed BIR forms.</li>
+      <li>The register stays on one machine. Other devices cannot see it.</li>
+    </ul>
+    <p>Related Open MSME tools: the <a href="https://sreenivas-sadhu-prabhakara.github.io/senior-pwd-discount-compliance-till/">senior and PWD discount till for restaurants, homestays and tours</a>, and the <a href="https://sreenivas-sadhu-prabhakara.github.io/bir-receipt-sc-pwd-discount-engine/">BIR receipt and SC/PWD discount engine</a> for food businesses.</p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Part of Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>Not legal or tax advice. Check the current rules with the BIR, your OSCA and the NCDA.</span>
+  </div>
+</footer>
+<script src="assets/ui.js"></script>
+</body>
+</html>

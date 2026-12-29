@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Senior/PWD Medicine Discount Till · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> SC/PWD Medicine Till <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your register is stored"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero compact">
+    <p class="eyebrow">Health · Philippines · drugstores and botika</p>
+    <h1>Senior citizen and PWD medicine discount till</h1>
+    <p class="lede">Works out the 20% and the VAT exemption in the order the BIR prescribes, gives you the slip and the purchase-booklet line, and keeps the register your bookkeeper deducts the discount from.</p>
+    <div class="who">
+      <span class="pill reg">RA 9994 · RA 10754 · RR 5-2017 · RR 7-2026</span>
+      <span class="pill">Runs on this machine only</span>
+    </div>
+  </section>
+
+  <p class="banner bad" id="chain-banner" role="alert" hidden></p>
+  <p class="banner warn" id="rates-banner" hidden></p>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="till" aria-pressed="true">Till</button>
+    <button type="button" data-tab="register" aria-pressed="false">Register</button>
+    <button type="button" data-tab="schedule" aria-pressed="false">Deduction schedule</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Settings &amp; rules</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── till ───────── -->
+  <section class="card panel" id="panel-till">
+    <h2 id="till-title">New SC/PWD sale</h2>
+    <p class="banner warn" id="correcting" hidden></p>
+    <form id="sale-form" autocomplete="off" novalidate>
+      <fieldset>
+        <legend>Buyer</legend>
+        <div class="row2">
+          <div class="field">
+            <label for="s-category">Discount claimed under</label>
+            <select id="s-category">
+              <option value="">Choose one</option>
+              <option value="SC">Senior citizen (RA 9994)</option>
+              <option value="PWD">Person with disability (RA 10754)</option>
+            </select>
+            <p class="hint">Someone who is both gets one 20% only: pick the card they show.</p>
+          </div>
+          <div class="field">
+            <label for="s-idtype">ID shown</label>
+            <select id="s-idtype"><option value="">Choose the category first</option></select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="s-idno">ID number</label>
+            <input type="text" id="s-idno" maxlength="120" placeholder="as printed on the card">
+          </div>
+          <div class="field">
+            <label for="s-name">Buyer's full name</label>
+            <input type="text" id="s-name" maxlength="120" placeholder="as printed on the card">
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="s-booklet"> Purchase booklet presented <span class="hint" id="booklet-rule"></span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your invoice</legend>
+        <div class="row2">
+          <div class="field">
+            <label for="s-invno">Invoice number <span class="hint">from the registered invoice you issued</span></label>
+            <input type="text" id="s-invno" maxlength="120" placeholder="e.g. the serial on your invoice">
+          </div>
+          <div class="field">
+            <label for="s-invdate">Invoice date</label>
+            <input type="date" id="s-invdate">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Medicines</legend>
+        <div id="lines"></div>
+        <button class="btn ghost" type="button" id="add-line">Add a medicine</button>
+      </fieldset>
+
+      <fieldset id="rx-box" hidden>
+        <legend>Prescription <span class="hint">needed because a medicine is marked Rx</span></legend>
+        <div class="row3">
+          <div class="field">
+            <label for="s-doctor">Doctor's name</label>
+            <input type="text" id="s-doctor" maxlength="120">
+          </div>
+          <div class="field">
+            <label for="s-docprc">Doctor's PRC licence no.</label>
+            <input type="text" id="s-docprc" maxlength="40">
+          </div>
+          <div class="field">
+            <label for="s-rxdate">Prescription date</label>
+            <input type="date" id="s-rxdate">
+          </div>
+        </div>
+      </fieldset>
+    </form>
+
+    <div id="preview" aria-live="polite"></div>
+
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="record">Record sale</button>
+      <button class="btn ghost" type="button" id="reset">Clear the form</button>
+    </div>
+  </section>
+
+  <section class="card panel" id="panel-slip" hidden>
+    <h2>Recorded: slip and booklet line</h2>
+    <p class="hint">The slip is this tool's own working layout. It is not an invoice and not an official receipt: the registered invoice you issued is the tax document.</p>
+    <div class="printable" id="slip-print">
+      <pre id="slip-text" tabindex="0"></pre>
+    </div>
+    <h3 class="sub">Write into the buyer's purchase booklet</h3>
+    <p class="hint">One line per medicine at the statutory discount. Copy it into the columns the booklet prints.</p>
+    <ul class="booklet" id="booklet-lines"></ul>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="print-slip">Print the slip</button>
+      <button class="btn ghost" type="button" id="next-sale">Next sale</button>
+    </div>
+  </section>
+
+  <!-- ───────── register ───────── -->
+  <section class="card panel" id="panel-register" hidden>
+    <h2>SC/PWD sales register</h2>
+    <p class="hint">Append-only. A sale is never edited or deleted: a correction is a new entry that supersedes the old one, and a cancelled sale is voided with a reason. Both stay visible. Each entry carries a SHA-256 hash of the one before it, so a change made to the data file outside this tool shows up when the register is checked.</p>
+    <div class="row3">
+      <div class="field">
+        <label for="r-month">Invoice month</label>
+        <input type="month" id="r-month">
+      </div>
+      <div class="field">
+        <label for="r-find">Find</label>
+        <input type="text" id="r-find" placeholder="name, ID or invoice no.">
+      </div>
+      <div class="field">
+        <label for="r-show">Show</label>
+        <select id="r-show">
+          <option value="all">Every entry</option>
+          <option value="effective">Only sales that count</option>
+          <option value="withdrawn">Only voided or superseded</option>
+        </select>
+      </div>
+    </div>
+    <div class="btnrow tight">
+      <button class="btn ghost" type="button" id="verify">Check the register's hash chain</button>
+    </div>
+    <p class="verify" id="verify-out" role="status" hidden></p>
+    <div id="reg-list"></div>
+    <p class="empty" id="reg-empty" hidden>No entries match.</p>
+  </section>
+
+  <!-- ───────── schedule ───────── -->
+  <section class="card panel" id="panel-schedule" hidden>
+    <h2>Deduction schedule</h2>
+    <p class="hint">The 20% discounts granted, month by month of invoice date, from replaying the register. Voided and superseded sales, and medicines sold at a promo price instead of the 20%, are left out. Where a supplier bears part of the discount under a sharing agreement, only your own share is deductible (RR 7-2026).</p>
+    <div class="row3">
+      <div class="field">
+        <label for="y-year">Year</label>
+        <input type="number" id="y-year" min="2010" max="2200" step="1">
+      </div>
+      <div class="field">
+        <label for="y-month">Download month</label>
+        <select id="y-month">
+          <option value="">The whole year</option>
+          <option value="1">January</option><option value="2">February</option><option value="3">March</option>
+          <option value="4">April</option><option value="5">May</option><option value="6">June</option>
+          <option value="7">July</option><option value="8">August</option><option value="9">September</option>
+          <option value="10">October</option><option value="11">November</option><option value="12">December</option>
+        </select>
+      </div>
+      <div class="field">
+        <span class="label">Register as CSV</span>
+        <a class="btn ghost block" id="csv-link" href="api/register.csv">Download</a>
+      </div>
+    </div>
+    <div id="schedule-body"></div>
+    <p class="note">The schedule and the CSV are this tool's own working layout, not a prescribed BIR schedule. The discount is a deduction from gross income, not a tax credit; how and where it is claimed is for your bookkeeper. A month marked "recorded late" has sales entered after the month ended: a figure already handed over has moved.</p>
+  </section>
+
+  <!-- ───────── settings ───────── -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>Settings</h2>
+    <form id="settings-form" autocomplete="off" novalidate>
+      <fieldset>
+        <legend>Your drugstore</legend>
+        <div class="row2">
+          <div class="field"><label for="g-pharmacy">Registered name</label><input type="text" id="g-pharmacy" maxlength="200"></div>
+          <div class="field"><label for="g-tin">TIN and branch code</label><input type="text" id="g-tin" maxlength="40"></div>
+        </div>
+        <div class="field"><label for="g-address">Address</label><input type="text" id="g-address" maxlength="300"></div>
+        <div class="row2">
+          <div class="field"><label for="g-pharmacist">Pharmacist on duty</label><input type="text" id="g-pharmacist" maxlength="120"></div>
+          <div class="field"><label for="g-prc">Pharmacist's PRC licence no.</label><input type="text" id="g-prc" maxlength="40"></div>
+        </div>
+        <div class="field">
+          <label for="g-size">Taxpayer size <span class="hint">RA 11976, by yearly gross sales; stored and printed, not checked</span></label>
+          <select id="g-size"><option value="">Not set</option></select>
+        </div>
+        <label class="check"><input type="checkbox" id="g-einv"> I hold a BIR permit for electronic invoicing <span class="hint">leave off and every slip says it is not a BIR e-invoice</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>How the discount is worked out</legend>
+        <label class="check"><input type="checkbox" id="g-vatreg"> The drugstore is VAT-registered <span class="hint">then VAT comes out of the shelf price first, and 20% comes off what is left</span></label>
+        <div class="row2">
+          <div class="field">
+            <label for="g-vat">VAT rate</label>
+            <div class="inp has-suf"><input type="text" id="g-vat" inputmode="decimal"><span class="suf">%</span></div>
+            <p class="hint">12%, NIRC s.106; the rate in the BIR's own example in RR 5-2017.</p>
+          </div>
+          <div class="field">
+            <label for="g-disc">Statutory discount</label>
+            <div class="inp has-suf"><input type="text" id="g-disc" inputmode="decimal"><span class="suf">%</span></div>
+            <p class="hint">20%, RA 9994 s.4(a) and RA 10754.</p>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="g-bsc"> Require the purchase booklet from seniors <span class="hint">off by default: DOH AO 2024-0017 dropped it</span></label>
+        <label class="check"><input type="checkbox" id="g-bpwd"> Require the purchase booklet from PWD buyers <span class="hint">on by default: no rule dropping it was found (not settled)</span></label>
+      </fieldset>
+      <p class="hint">A change applies to sales recorded from now on. Each recorded sale keeps the rates and rules it was worked out under, so past months are never restated.</p>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save settings</button>
+      </div>
+    </form>
+
+    <h3 class="sub">The rules this till applies</h3>
+    <div class="rules" id="rules-list"></div>
+
+    <h3 class="sub">Your data</h3>
+    <p class="hint">Everything is in one file on this machine: <code id="data-path"></code>. It holds buyers' names and ID numbers, and the fact that a buyer has a disability, which is sensitive personal information under the Data Privacy Act (RA 10173). The file is readable only by the computer account that runs the till, and by anyone with administrator access to this computer or a copy of the file. Nothing is sent anywhere. Back the file up the way you back up your books.</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>No network access. No accounts. Your register stays on this machine.</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
