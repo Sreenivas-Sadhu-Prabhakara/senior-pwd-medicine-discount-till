@@ -67,7 +67,7 @@ func Slip(e Entry, status Status, eInvoicePermit bool) string {
 		w("Purchase booklet not presented")
 	}
 	if s.Doctor != "" {
-		w("Rx: Dr %s, PRC %s, dated %s", s.Doctor, s.DoctorPRC, s.RxDate)
+		w("Rx: prescribed by %s, PRC %s, dated %s", s.Doctor, s.DoctorPRC, s.RxDate) // the name as typed: "Dr" prefixed to "Dr. Cruz" printed "Dr Dr."
 	}
 	if r.VATRegistered {
 		w("Seller VAT-registered: VAT %s%% out first, then %s%% off", bpText(r.VATBP), bpText(r.DiscountBP))

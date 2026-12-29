@@ -289,3 +289,14 @@ func TestRegisterCSV(t *testing.T) {
 		t.Fatalf("row %v", row)
 	}
 }
+
+// Review: the slip put "Dr" before the name as typed, so "Dr. Ana Cruz"
+// printed as "Dr Dr. Ana Cruz" on the paper the buyer takes away.
+func TestSlipPrintsDoctorAsTyped(t *testing.T) {
+	rules := DefaultSettings().Rules
+	e := Entry{Seq: 1, Sale: &Sale{Category: Senior, Doctor: "Dr. Ana Cruz", DoctorPRC: "0001", RxDate: "2026-12-01"}, Pharmacy: &Pharmacy{}, Rules: &rules}
+	slip := Slip(e, Status{State: "effective"}, false)
+	if strings.Contains(slip, "Dr Dr.") || !strings.Contains(slip, "prescribed by Dr. Ana Cruz, PRC 0001") {
+		t.Fatalf("doctor line wrong:\n%s", slip)
+	}
+}

@@ -16,6 +16,10 @@ func TestDamagedDataFileIsRefused(t *testing.T) {
 		"empty.json":   "",
 		"cut-off.json": `{"settings":{"rules":{"vatBP":1200`,
 		"garbage.json": "not json",
+		// Review: these opened as an empty register whose chain "checked out".
+		"object.json":   "{}",
+		"null.json":     "null",
+		"settings.json": `{"settings":{}}`,
 	} {
 		path := filepath.Join(dir, name)
 		if err := os.WriteFile(path, []byte(body), 0o600); err != nil {
